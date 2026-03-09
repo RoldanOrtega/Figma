@@ -4,6 +4,7 @@ import 'widgets/pagina2.dart';
 import 'widgets/pagina3.dart';
 import 'widgets/pagina4.dart';
 import 'widgets/pagina5.dart';
+import 'widgets/pagina8.dart'; // Login
 
 void main() => runApp(const LecturasRoldanApp());
 
@@ -14,8 +15,12 @@ class LecturasRoldanApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      theme: ThemeData.dark().copyWith(scaffoldBackgroundColor: Colors.black),
-      home: const MainNavigation(),
+      theme: ThemeData.dark().copyWith(
+        scaffoldBackgroundColor: Colors.black,
+        primaryColor: const Color.fromARGB(255, 255, 155, 225),
+      ),
+      // Inicia en la pantalla de Login
+      home: const Pagina8(), 
     );
   }
 }
@@ -30,13 +35,12 @@ class MainNavigation extends StatefulWidget {
 class _MainNavigationState extends State<MainNavigation> {
   int _currentIndex = 0;
 
-  // El orden de las páginas debe coincidir con los iconos del BottomNav
   final List<Widget> _paginas = [
-    const Pagina1(), // Inicio (Icono Home)
-    const Pagina5(), // Buscador (Icono Lupa)
-    const Pagina2(), // Biblioteca (Icono Libros)
-    const Pagina3(), // Escribir (Icono Lápiz)
-    const Pagina4(), // Notificaciones (Icono Campana)
+    const Pagina1(), 
+    const Pagina5(), 
+    const Pagina2(), 
+    const Pagina3(), 
+    const Pagina4(), 
   ];
 
   @override

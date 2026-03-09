@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/models/pagina12.dart';
+import '../models/libro.dart'; 
 
 class Pagina1 extends StatelessWidget {
   const Pagina1({super.key});
@@ -51,7 +53,7 @@ class Pagina1 extends StatelessWidget {
           const Text("Historias de los escritores que te gustan", 
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, fontFamily: 'Comic Sans MS')),
           const SizedBox(height: 10),
-          _buildDisenoMosaico(),
+          _buildDisenoMosaico(context),
           const SizedBox(height: 25),
           const Text("Éxitos Clasicos", 
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, fontFamily: 'Comic Sans MS')),
@@ -61,7 +63,7 @@ class Pagina1 extends StatelessWidget {
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               itemCount: misImagenesAbajo.length,
-              itemBuilder: (context, index) => _buildSquareBook(misImagenesAbajo[index]),
+              itemBuilder: (context, index) => _buildSquareBook(context, misImagenesAbajo[index]),
             ),
           ),
         ],
@@ -69,26 +71,26 @@ class Pagina1 extends StatelessWidget {
     );
   }
 
-  Widget _buildDisenoMosaico() {
+  Widget _buildDisenoMosaico(BuildContext context) {
     return SizedBox(
       height: 210,
       child: Row(
         children: [
-          Expanded(child: _capa('assets/images/cumbres.JPG')),
+          Expanded(child: _capa(context, 'assets/images/cumbres.JPG', "Cumbres Borrascosas", "Emily Brontë", "Un clásico de amor y venganza.")),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
               children: [
                 Expanded(child: Row(children: [
-                  Expanded(child: _capa('assets/images/l.JPG')),
+                  Expanded(child: _capa(context, 'assets/images/l.JPG', "Título 1", "Autor 1", "Desc 1")),
                   const SizedBox(width: 8),
-                  Expanded(child: _capa('assets/images/libro2.JPG')),
+                  Expanded(child: _capa(context, 'assets/images/libro2.JPG', "Título 2", "Autor 2", "Desc 2")),
                 ])),
                 const SizedBox(height: 10),
                 Expanded(child: Row(children: [
-                  Expanded(child: _capa('assets/images/libro3.JPG')),
+                  Expanded(child: _capa(context, 'assets/images/libro3.JPG', "Título 3", "Autor 3", "Desc 3")),
                   const SizedBox(width: 8),
-                  Expanded(child: _capa('assets/images/ll.JPG')),
+                  Expanded(child: _capa(context, 'assets/images/ll.JPG', "Título 4", "Autor 4", "Desc 4")),
                 ])),
               ],
             ),
@@ -98,6 +100,48 @@ class Pagina1 extends StatelessWidget {
     );
   }
 
-  Widget _capa(String url) => Container(decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), image: DecorationImage(image: AssetImage(url), fit: BoxFit.cover)));
-  Widget _buildSquareBook(String url) => Container(width: 95, margin: const EdgeInsets.only(right: 12), decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), image: DecorationImage(image: AssetImage(url), fit: BoxFit.cover)));
+  // Mantenemos tus funciones, solo agregamos el GestureDetector para la navegación
+  Widget _capa(BuildContext context, String url, String titulo, String autor, String desc) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => Pagina12(
+              libro: Libro(titulo: titulo, autor: autor, descripcion: desc, imagenRuta: url),
+            ),
+          ),
+        );
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8), 
+          image: DecorationImage(image: AssetImage(url), fit: BoxFit.cover)
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSquareBook(BuildContext context, String url) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => Pagina12(
+              libro: Libro(titulo: "Clásico", autor: "Autor", descripcion: "Detalles del libro", imagenRuta: url),
+            ),
+          ),
+        );
+      },
+      child: Container(
+        width: 95, 
+        margin: const EdgeInsets.only(right: 12), 
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(8), 
+          image: DecorationImage(image: AssetImage(url), fit: BoxFit.cover)
+        ),
+      ),
+    );
+  }
 }

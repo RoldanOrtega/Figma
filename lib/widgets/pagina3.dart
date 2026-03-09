@@ -70,7 +70,7 @@ class Pagina3 extends StatelessWidget {
           const Divider(color: Colors.white, thickness: 0.5),
           _row(Icons.import_contacts, 'Recursos útiles para escritores', rosaClaro, azulClaro),
           const Divider(color: Colors.white, thickness: 0.5),
-          _row(Icons.stars_outlined, 'Programas & oportunidades en Wattpad', rosaClaro, azulClaro),
+          _row(Icons.stars_outlined, 'Preguntas', rosaClaro, azulClaro),
           const Divider(color: Colors.white, thickness: 0.5),
         ],
       ),
